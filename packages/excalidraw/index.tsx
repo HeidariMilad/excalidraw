@@ -307,3 +307,10 @@ export { getDataURL } from "./data/blob";
 export { isElementLink } from "@excalidraw/element";
 
 export { setCustomTextMetricsProvider } from "@excalidraw/element";
+
+export {
+  convertLavaSpecToExcalidrawElements,
+  type LavaSpec,
+  type LavaScreen,
+  type LavaComponent,
+} from "./lava";
