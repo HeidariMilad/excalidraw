@@ -4,6 +4,7 @@ import {
   TTDDialogTrigger,
   CaptureUpdateAction,
   reconcileElements,
+  convertLavaSpecToExcalidrawElements,
 } from "@excalidraw/excalidraw";
 import { trackEvent } from "@excalidraw/excalidraw/analytics";
 import { getDefaultAppState } from "@excalidraw/excalidraw/appState";
@@ -371,6 +372,20 @@ const ExcalidrawWrapper = () => {
     return isCollaborationLink(window.location.href);
   });
   const collabError = useAtomValue(collabErrorIndicatorAtom);
+
+  useEffect(() => {
+    if (!excalidrawAPI) {
+      return;
+    }
+    const load = (spec: import("@excalidraw/excalidraw").LavaSpec) => {
+      const elements = convertLavaSpecToExcalidrawElements(spec);
+      excalidrawAPI.updateScene({ elements });
+    };
+    (window as any).loadLavaSpec = load;
+    return () => {
+      delete (window as any).loadLavaSpec;
+    };
+  }, [excalidrawAPI]);
 
   useHandleLibrary({
     excalidrawAPI,

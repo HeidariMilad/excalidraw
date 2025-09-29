@@ -584,10 +584,10 @@ class LavaToExcalidrawConverter {
   }
 
   private renderList(component: LavaComponent, ctx: LayoutContext): number {
-    const rawItems = component.items && component.items.length
+    const rawItems: any[] = Array.isArray(component.items) && component.items.length
       ? component.items
       : Array.isArray(component.props?.items)
-      ? component.props?.items
+      ? (component.props!.items as any[])
       : ["Item 1", "Item 2", "Item 3"];
 
     const items = rawItems.map((item: any, index: number) => {
