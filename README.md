@@ -100,6 +100,16 @@ yarn add react react-dom @excalidraw/excalidraw
 
 Check out our [documentation](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/installation) for more details!
 
+## Local development
+
+To launch the Excalidraw app from this repository, start the development server from the repo root:
+
+```bash
+yarn --cwd excalidraw-app start
+```
+
+The command proxies into the `excalidraw-app` workspace and runs Vite's dev server, which will install any missing workspace dependencies on first run and open the editor at `http://localhost:5173`.
+
 ## Contributing
 
 - Missing something or found a bug? [Report here](https://github.com/excalidraw/excalidraw/issues).
